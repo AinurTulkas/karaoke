@@ -84,6 +84,10 @@ await wait(400);
 const cur = $('#phoneLyrics .lv-cur');
 ok(cur && cur.textContent === 'Segunda línea', 'con la música en 5.5 s resalta "Segunda línea" (' + (cur && cur.textContent) + ')');
 ok($('#phoneLyrics .lv-next').textContent === 'Tercera línea', 'muestra la siguiente línea');
+{
+  const words = [...document.querySelectorAll('#phoneLyrics .lv-cur .lv-word')];
+  ok(words.length === 2 && words[0].classList.contains('partial') && !words[1].classList.contains('sung') && !words[1].classList.contains('partial'), 'colorea palabra por palabra: la segunda palabra aún no se pinta');
+}
 await driver.set('rooms/TEST/sync', { qid: first[0], t: 9.4, at: Date.now(), playing: false, offset: 0 });
 await wait(300);
 ok($('#phoneLyrics .lv-cur').textContent === 'Tercera línea', 'al avanzar la música cambia a "Tercera línea"');

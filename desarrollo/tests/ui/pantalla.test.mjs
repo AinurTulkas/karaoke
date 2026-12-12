@@ -75,7 +75,7 @@ for (let i = 0; i < 700; i++) {
   const dentro = i % 20 < 17;
   S.engine.perf.push(0.025, { voiced: dentro, midi: dentro ? notas[g] + 0.08 : null });
 }
-const adj = byText('#btnOffPlus', 'Letra +0.5 s');
+const adj = byText('#btnOffPlus', 'Adelantar letra 0.5 s');
 click(adj);
 await wait(100);
 ok(S.prepared.offset === 0.5, 'el anfitrión puede adelantar la letra medio segundo');
