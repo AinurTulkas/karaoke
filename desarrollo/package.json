@@ -1,0 +1,10 @@
+{
+  "name": "karaoke-pruebas",
+  "private": true,
+  "type": "module",
+  "description": "Pruebas automáticas del karaoke (no se publican en el sitio).",
+  "scripts": {
+    "test": "node tests/pitch.test.mjs && node tests/queue.test.mjs && node tests/lyrics.test.mjs && node tests/ui/cantar.test.mjs && node tests/ui/cantar-identidad.test.mjs && node tests/ui/cantar-otra.test.mjs && node tests/ui/pantalla.test.mjs"
+  },
+  "devDependencies": { "jsdom": "^26.0.0" }
+}

@@ -1,0 +1,20 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$room": {
+        ".read": true,
+        ".write": true,
+        ".validate": "$room.matches(/^[A-Z0-9]{4,6}$/)"
+      }
+    },
+    "resueltas": {
+      ".read": true,
+      "$song": {
+        ".write": true,
+        ".validate": "newData.hasChildren(['videoId'])"
+      }
+    }
+  }
+}
