@@ -41,6 +41,10 @@ async function buscarVideo(song, durationHint) {
     const title = i.snippet.title || '';
     let score = 0;
     if (/karaoke|instrumental|pista|sin voz/i.test(title)) score += 3;
+    const norm = (x) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const tw = norm(song.t).split(/[^a-z0-9]+/).filter((w) => w.length > 2);
+    const vw = new Set(norm(title).split(/[^a-z0-9]+/));
+    if (tw.length) score += (tw.filter((w) => vw.has(w)).length / tw.length) * 6 - 3;
     if (/\b(live|en vivo|reaction|cover|tutorial)\b/i.test(title)) score -= 2;
     if (durationHint && dur) score -= Math.min(5, Math.abs(dur - durationHint) / 8);
     return { id: i.id.videoId, title, durationSec: dur, embeddable: d ? d.status.embeddable !== false : true, score };
