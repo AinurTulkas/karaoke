@@ -17,6 +17,7 @@ const driver = new LocalBackend({ storage });
 
 console.log('Sala');
 ok($('#dlgStart').hasAttribute('open'), 'al abrir ofrece crear una sala');
+typeInto($('#hostName'), 'Malthus');
 click($('#btnCreate'));
 await wait(300);
 const code = $('#roomCode').textContent;
@@ -24,6 +25,9 @@ ok(/^[A-HJ-KM-NP-Z2-9]{4}$/.test(code), 'crea una sala con código de 4 caracter
 ok(!!$('#qr') && $('#qr').width > 100, 'dibuja el QR');
 ok($('#roomUrl').textContent.includes('cantar.html?sala=' + code), 'el QR apunta a la página del celular con el código');
 const meta = await driver.get('rooms/' + code + '/meta');
+ok(meta.hostName === 'Malthus', 'la sala guarda el nombre del anfitrión');
+ok(JSON.parse(storage.getItem('karaoke.hostRooms'))[0].code === code, 'la sala queda en Mis salas de este dispositivo');
+ok($('#hostChip').textContent.includes('Malthus'), 'la pantalla muestra quién es el anfitrión');
 ok(!!meta.hostHash && !JSON.stringify(meta).includes(storage.getItem('karaoke.host.' + code).replace(/"/g, '')), 'la clave del anfitrión no queda guardada en claro en la sala');
 await driver.update('rooms/' + code + '/meta/settings', { resultSeconds: 1, readySeconds: 4 });
 const hostKey = JSON.parse(storage.getItem('karaoke.host.' + code));
