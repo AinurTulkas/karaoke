@@ -5,7 +5,7 @@ import { LocalBackend } from '../../../karaoke/js/backend.js';
 const storage = memoryStorage();
 const { document } = await setupDom('cantar.html', '?sala=ZZ99', { storage });
 const driver = new LocalBackend({ storage });
-await driver.set('rooms/ZZ99/meta', { createdAt: 1, hostHash: 'x', settings: {} });
+await driver.set('rooms/ZZ99/meta', { createdAt: Date.now(), hostHash: 'x', settings: {} });
 await driver.set('rooms/ZZ99/people/p1', { name: 'Ana', joinedAt: 1, lastSeen: Date.now() });
 await driver.push('rooms/ZZ99/queue', { pid: 'p1', name: 'Ana', songId: 's1', title: 'Mi canción', artist: 'X', addedAt: 1, status: 'queued', passes: 0 });
 await import('../../../karaoke/js/cantar.js');

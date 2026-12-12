@@ -33,3 +33,5 @@ El detalle completo está en [`LEEME.md`](LEEME.md).
 ## Pendiente
 
 Dúos, cambio de tono, calificación con el micrófono del celular y avisos con la página cerrada.
+
+Las salas se conservan 7 días desde el último cierre o reconexión (solo el anfitrión puede reabrir una sala cerrada). A futuro: plan de bajo costo para el anfitrión (quizá 2 dólares) para guardar el historial de duelos y salas en la nube por más tiempo.

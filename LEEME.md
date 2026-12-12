@@ -28,6 +28,8 @@ karaoke-v1/
 5. Al terminar hay calificación, estrellas, el marcador de la noche y, si otra persona ya cantó esa canción, el duelo.
 6. Todos los demás celulares pueden mandar reacciones (una por segundo). Si varias personas aplauden a la vez, hay ovación.
 
+Al terminar, el anfitrión cierra la sala desde **Reglas, Cerrar sala** en la pantalla: los invitados salen y la pantalla regresa al inicio. La sala no se borra al momento: se conserva **7 días** y solo el anfitrión puede reabrirla (con el mismo código, para invitar más gente); cada reconexión extiende su vida otros 7 días. Pasado el plazo sin reconexión, la sala se elimina al primer acceso o al reutilizarse su código.
+
 Reglas que ya trae: máximo 2 canciones seguidas por persona (si nadie más espera, puede seguir), 3 canciones pendientes por persona, 60 segundos para decir "estoy listo", y pasar el turno recorre 2 lugares (hasta 2 pases por canción). Todo se cambia en el botón **Reglas** de la pantalla.
 
 ## 1. Probarlo hoy sin Firebase (modo local)
