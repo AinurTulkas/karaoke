@@ -22,11 +22,14 @@ ok(parseYouTubeId('hola') === null, 'texto no válido');
 
 const data = JSON.parse(fs.readFileSync(new URL('../../karaoke/data/catalogo.json', import.meta.url)));
 const songs = data.canciones.map((s) => ({ ...s, _n: norm(s.t + ' ' + s.a + ' ' + (s.c || '')), _t: norm(s.t) }));
-ok(songs.length === 600, 'catálogo con 600 canciones');
+ok(songs.length >= 600 && new Set(songs.map((s) => s.id)).size === songs.length
+  && songs.every((s) => data.generos.includes(s.g)), 'catálogo sin ids repetidos y géneros válidos');
 ok(searchCatalog(songs, 'carin leon que vuelvas').some((s) => s.t === 'Que vuelvas'), 'búsqueda sin acentos y por artista + título');
 ok(searchCatalog(songs, 'nunca es suficiente')[0].a === 'Los Ángeles Azules', 'búsqueda por título');
-ok(searchCatalog(songs, '', { genre: 'Cumbia', limit: 500 }).length === 32, 'filtro por género');
-ok(searchCatalog(songs, '', { policy: 'ocultar-todo', limit: 700 }).length === 600 - songs.filter((s) => s.x).length, 'política de explícitas oculta marcadas');
+ok(searchCatalog(songs, '', { genre: 'Cumbia', limit: songs.length }).length
+  === songs.filter((s) => s.g === 'Cumbia').length, 'filtro por género');
+ok(searchCatalog(songs, '', { policy: 'ocultar-todo', limit: songs.length }).length
+  === songs.length - songs.filter((s) => s.x).length, 'política de explícitas oculta marcadas');
 ok(searchCatalog(songs, 'la planta').some((s) => s.a === 'Caos'), 'La planta de Caos está en el catálogo');
 console.log(fallos === 0 ? '\nTodo bien.' : `\n${fallos} prueba(s) fallaron.`);
 process.exit(fallos === 0 ? 0 : 1);
