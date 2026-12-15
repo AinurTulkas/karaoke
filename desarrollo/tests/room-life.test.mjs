@@ -1,4 +1,4 @@
-import { LocalBackend, ROOM_TTL_MS, roomExpiresAt, isRoomExpired, touchRoom, markRoomClosed, pruneRoomIfExpired } from '../../karaoke/js/backend.js';
+import { LocalBackend, ROOM_TTL_MS, roomExpiresAt, isRoomExpired, isScheduledPending, isPaused, touchRoom, markRoomClosed, pruneRoomIfExpired } from '../../karaoke/js/backend.js';
 
 let fallos = 0;
 const ok = (c, m) => { if (!c) { fallos++; console.log('  FALLA:', m); } else console.log('  ok:', m); };
@@ -40,6 +40,27 @@ console.log('Cerrar, reabrir y vencer con backend local');
   ok((await b.get('rooms/WXYZ/meta')) === null, 'ya no queda meta de la sala vencida');
   ok((await b.get('rooms/WXYZ/queue/q1')) === null, 'ya no queda cola de la sala vencida');
   ok(!(await pruneRoomIfExpired(b, 'ABCD')), 'sala viva no se elimina');
+}
+
+console.log('Sala programada y pausa');
+{
+  const creada = 1_000_000;
+  const fiesta = creada + 10 * DIA; // creada hoy, fiesta en 10 días
+  ok(roomExpiresAt({ createdAt: creada, scheduledAt: fiesta }) === fiesta + ROOM_TTL_MS, 'programada vence 7 días después de su fecha, no de su creación');
+  ok(!isRoomExpired({ createdAt: creada, scheduledAt: fiesta }, creada + 9 * DIA), 'a los 9 días sigue viva para la fiesta del día 10');
+  ok(isScheduledPending({ scheduledAt: fiesta }), 'programada sin abrir está pendiente');
+  ok(!isScheduledPending({ scheduledAt: fiesta, openedAt: fiesta }), 'al abrirla deja de estar pendiente');
+  ok(!isScheduledPending({ createdAt: creada }), 'sala normal no está pendiente');
+  ok(isPaused({ pausedAt: creada }) && !isPaused({ pausedAt: null }) && !isPaused({}), 'pausa se lee de pausedAt');
+}
+{
+  const b = new LocalBackend();
+  const t0 = b.now();
+  const fiesta = t0 + 10 * DIA;
+  await b.set('rooms/PROG/meta', { createdAt: t0, scheduledAt: fiesta, openedAt: null, expiresAt: fiesta + ROOM_TTL_MS, hostHash: 'x', settings: {} });
+  await touchRoom(b, 'PROG');
+  const meta = await b.get('rooms/PROG/meta');
+  ok(meta.expiresAt === fiesta + ROOM_TTL_MS, 'reconectar no acorta la vida de la sala programada');
 }
 
 console.log(fallos ? `\n${fallos} fallos` : '\nTodo bien');

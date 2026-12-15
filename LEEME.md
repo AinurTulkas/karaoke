@@ -21,12 +21,13 @@ karaoke-v1/
 
 ## Cómo funciona una noche
 
-1. En la laptop abres `pantalla.html` y creas una sala. Aparece un **código de 4 letras y un QR**.
-2. Cada invitado escanea el QR, escribe su nombre, busca canciones entre las 600 del catálogo y las apunta.
+1. En la laptop abres `pantalla.html` y creas una sala. Aparece un **código de 4 letras y un QR**. Puedes **programarla** para una fecha y hora (por ejemplo el 24 a las 8:00 p. m.): compartes el QR desde hoy, los invitados apuntan canciones y los turnos se van armando; la sala se abre cuando el anfitrión toca **Abrir ahora** (también puede abrir antes). Una sala programada vence 7 días después de su fecha, no de su creación.
+2. Cada invitado escanea el QR, escribe su nombre, busca canciones en el catálogo y las apunta. Desde su celular también puede tocar **Invitar** para mostrar el QR a quien quiera apuntarse. Si llega tarde, puede decir **a qué hora empieza a cantar** (por ejemplo 9:30 p. m.): sus canciones se suman a la cola a esa hora y se les asigna turno, sin brincarse a los demás.
 3. La pantalla llama al siguiente cantante y dice su nombre. Su celular vibra y suena, con el botón **Estoy listo** y la opción **Pasar mi turno**.
 4. Al empezar, la **letra se muestra en la laptop y en el celular de quien canta**, sincronizada con la música. El video queda en una esquina de la laptop.
-5. Al terminar hay calificación, estrellas, el marcador de la noche y, si otra persona ya cantó esa canción, el duelo.
-6. Todos los demás celulares pueden mandar reacciones (una por segundo). Si varias personas aplauden a la vez, hay ovación.
+5. Al terminar hay calificación, estrellas, el marcador de la noche, el **historial de las últimas 5 calificaciones** (en la pantalla grande y en la pestaña Marcador del celular) y, si otra persona ya cantó esa canción, el duelo.
+6. Entre canciones el anfitrión puede tocar **Pausar** (en la pantalla o en el control de su celular): la cola y el marcador se conservan y nadie es llamado hasta tocar **Reanudar**.
+7. Todos los demás celulares pueden mandar reacciones (una por segundo). Si varias personas aplauden a la vez, hay ovación.
 
 Al terminar, el anfitrión cierra la sala desde **Reglas, Cerrar sala** en la pantalla: los invitados salen y la pantalla regresa al inicio. La sala no se borra al momento: se conserva **7 días** y solo el anfitrión puede reabrirla (con el mismo código, para invitar más gente); cada reconexión extiende su vida otros 7 días. Pasado el plazo sin reconexión, la sala se elimina al primer acceso o al reutilizarse su código.
 
@@ -126,7 +127,7 @@ La voz amplificada sale con un retraso de unos 190 ms con tu kit de micrófonos,
 ## Si algo falla
 
 - **No suena la música:** el dueño del video puede haber bloqueado su reproducción fuera de YouTube. Toca **Cambiar video** y pega otro.
-- **La letra va adelantada o atrasada:** en la pantalla usa **Letra −0.5 s / +0.5 s** (o las teclas `[` y `]`). Se guarda para la próxima vez. Cada cantante tiene también un ajuste fino de 0.1 s en su celular.
+- **La letra va adelantada o atrasada:** el ajuste es **uno solo y compartido**. En la pantalla usa **Letra −0.5 s / +0.5 s** (o las teclas `[` y `]`); quien canta tiene un ajuste fino de 0.1 s en su celular. Cambiarlo en cualquiera de los dos lados mueve el coloreado en la laptop y en todos los celulares, y se guarda para la próxima vez que se cante esa canción.
 - **La letra no aparece en el celular:** revisa que esté en la pestaña **Letra** y que la canción tenga letra sincronizada.
 - **El celular no encuentra la sala:** revisa el código y que la pantalla esté en modo En línea (no "Modo local").
 - **La calificación sale baja:** toca **Modo calificación limpia** y calibra el umbral de voz. Si el diagnóstico muestra eco, ruido o volumen automático activados, eso la baja.

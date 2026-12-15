@@ -83,6 +83,16 @@ const adj = byText('#btnOffPlus', 'Adelantar letra 0.5 s');
 click(adj);
 await wait(100);
 ok(S.prepared.offset === 0.5, 'el anfitrión puede adelantar la letra medio segundo');
+// Quien canta ajusta desde su celular: se aplica también en la laptop.
+await driver.set('rooms/' + code + '/commands/off1', { type: 'offset', delta: 0.1, qid: qa, pid: 'ana', at: Date.now() });
+await wait(400);
+ok(S.prepared.offset === 0.6, 'el ajuste desde el celular del cantante se aplica en la laptop (' + S.prepared.offset + ')');
+const syncOff = await driver.get('rooms/' + code + '/sync');
+ok(syncOff && syncOff.offset === 0.6, 'el ajuste compartido se publica a los celulares');
+ok((await driver.get('resueltas/' + SONG)).offset === 0.6, 'el ajuste compartido se guarda para la próxima vez');
+await driver.set('rooms/' + code + '/commands/off2', { type: 'offset', delta: 0.1, qid: qa, pid: 'beto', at: Date.now() });
+await wait(400);
+ok(S.prepared.offset === 0.6, 'quien no está cantando no mueve la letra');
 w.__yt.t = 15;
 w.__yt.emit(0); // el video termina
 await wait(600);
@@ -93,7 +103,7 @@ ok(st.phase === 'result' && st.score === hist[0].score, 'muestra el resultado');
 ok($('#overlay').textContent.includes(String(hist[0].score)), 'la pantalla enseña la calificación');
 ok($('#boardList').textContent.includes('Ana') && $('#boardList').textContent.includes(String(hist[0].score)), 'entra al marcador con su nombre y calificación');
 ok($('#boardList').textContent.includes('Nunca es suficiente'), 'el marcador dice con qué canción se logró');
-ok((await driver.get('resueltas/' + SONG)).offset === 0.5, 'guarda el ajuste de la letra para la próxima vez');
+ok((await driver.get('resueltas/' + SONG)).offset === 0.6, 'guarda el ajuste de la letra para la próxima vez');
 ok((await driver.get('rooms/' + code + '/sync')) === null, 'limpia la sincronía al terminar');
 
 console.log('Siguiente turno y tiempo agotado');

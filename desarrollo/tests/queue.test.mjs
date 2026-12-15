@@ -1,4 +1,4 @@
-import { buildOrder, passPatch, canPass, leaderboard, duelMessage, explicitAllowed, pendingCount, sortHistory, positionOf, DEFAULT_SETTINGS } from '../../karaoke/js/queue.js';
+import { buildOrder, passPatch, canPass, leaderboard, recentHistory, waitingItems, duelMessage, explicitAllowed, pendingCount, sortHistory, positionOf, DEFAULT_SETTINGS } from '../../karaoke/js/queue.js';
 import { LocalBackend } from '../../karaoke/js/backend.js';
 
 let fallos = 0;
@@ -70,6 +70,26 @@ console.log('Marcador y duelos');
   ok(d2 && d2.tipo === 'pierde' && d2.rivalScore === 85, 'duelo: el mejor rival es Beto (85)');
   ok(duelMessage(H, H[1]) === null, 'sin rival en esa canción no hay duelo');
   ok(sortHistory({ b: { at: 2 }, a: { at: 1 } })[0].id === 'a', 'historial ordenado por hora');
+}
+
+console.log('Historial visible y hora de entrada');
+{
+  const H = Array.from({ length: 7 }, (_, i) => ({ pid: 'p' + i, name: 'P' + i, title: 'T' + i, score: i === 6 ? null : 50 + i, at: i + 1 }));
+  const last = recentHistory(H, 5);
+  ok(last.length === 5 && last[0].name === 'P6' && last[0].score === null && last[4].name === 'P2', 'últimas 5, de la más reciente a la más antigua, incluyendo sin calificar');
+}
+{
+  // Ana apunta temprano pero canta después de las 9:30 (t=100). Beto y Cris ya esperan.
+  const Q = {
+    a1: { status: 'queued', pid: 'ana', name: 'Ana', addedAt: 1, notBefore: 100 },
+    b1: { status: 'queued', pid: 'beto', name: 'Beto', addedAt: 2 },
+    c1: { status: 'queued', pid: 'cris', name: 'Cris', addedAt: 3 },
+    d1: { status: 'queued', pid: 'dani', name: 'Dani', addedAt: 150 },
+  };
+  ok(ids(buildOrder(Q, [], null, DEFAULT_SETTINGS, 50)) === 'b1,c1', 'antes de su hora no entra a la cola');
+  ok(waitingItems(Q, 50).map((x) => x.id).join(',') === 'a1', 'queda en espera de su hora');
+  ok(ids(buildOrder(Q, [], null, DEFAULT_SETTINGS, 100)) === 'b1,c1,a1', 'a su hora se suma detrás de quienes ya esperaban, sin brincar');
+  ok(ids(buildOrder(Q, [], null, DEFAULT_SETTINGS, 200)) === 'b1,c1,a1,d1', 'quien se apunta después de su hora va detrás de ella');
 }
 
 console.log('Contenido explícito');
