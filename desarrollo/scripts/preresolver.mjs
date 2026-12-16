@@ -10,6 +10,7 @@ import { fetchLyrics } from '../../karaoke/js/lyrics.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const limite = Number((process.argv.find((a) => a.startsWith('--limite=')) || '--limite=90').split('=')[1]);
+const mostrarOrden = Number((process.argv.find((a) => a.startsWith('--mostrar-orden=')) || '--mostrar-orden=0').split('=')[1]);
 const config = fs.readFileSync(path.join(root, 'karaoke/js/config.js'), 'utf8');
 const key = (config.match(/youtubeApiKey:\s*'([^']+)'/) || [])[1];
 const dbUrl = (config.match(/databaseURL:\s*'([^']+)'/) || [])[1];
@@ -54,13 +55,16 @@ async function buscarVideo(song, durationHint) {
 
 const resueltas = (await (await fetch(dbUrl + '/resueltas.json')).json()) || {};
 const pendientes = catalogo.canciones.filter((s) => !(resueltas[s.id] && resueltas[s.id].videoId));
-// Orden por rondas de género: cobertura pareja aunque solo se avance una parte.
+// Prioridad familiar: las canciones con p (número de la lista de Nochebuena)
+// se resuelven primero, en ese orden. El resto va por rondas de género:
+// cobertura pareja aunque solo se avance una parte.
+const prioritarias = pendientes.filter((s) => s.p).sort((a, b) => a.p - b.p);
 const porGenero = new Map();
-for (const s of pendientes) {
+for (const s of pendientes.filter((s) => !s.p)) {
   if (!porGenero.has(s.g)) porGenero.set(s.g, []);
   porGenero.get(s.g).push(s);
 }
-const ordenadas = [];
+const ordenadas = [...prioritarias];
 let quedan = true;
 while (quedan) {
   quedan = false;
@@ -70,6 +74,10 @@ while (quedan) {
 }
 
 console.log(`Catálogo: ${catalogo.canciones.length} · ya resueltas: ${catalogo.canciones.length - pendientes.length} · pendientes: ${pendientes.length} · hoy hasta ${limite}`);
+if (mostrarOrden > 0) {
+  for (const s of ordenadas.slice(0, mostrarOrden)) console.log(`${s.p ? 'P' + s.p : '--'} ${s.t} - ${s.a}`);
+  process.exit(0);
+}
 let hechas = 0, sinVideo = 0, conLetra = 0;
 for (const song of ordenadas.slice(0, limite)) {
   let letra = null;
